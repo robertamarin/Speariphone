@@ -29,6 +29,16 @@
 		A0000014000000000000001A /* TideChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000014000000000000001A /* TideChart.swift */; };
 		A0000015000000000000001A /* AnimatedWaves.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000015000000000000001A /* AnimatedWaves.swift */; };
 		A0000016000000000000001A /* FlowLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000016000000000000001A /* FlowLayout.swift */; };
+		A0000017000000000000001A /* Haptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000017000000000000001A /* Haptics.swift */; };
+		A0000018000000000000001A /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000018000000000000001A /* OnboardingView.swift */; };
+		A0000019000000000000001A /* Shimmer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000019000000000000001A /* Shimmer.swift */; };
+		A000001A000000000000001A /* CountUpText.swift in Sources */ = {isa = PBXBuildFile; fileRef = B000001A000000000000001A /* CountUpText.swift */; };
+		A000001B000000000000001A /* DiveScoreGauge.swift in Sources */ = {isa = PBXBuildFile; fileRef = B000001B000000000000001A /* DiveScoreGauge.swift */; };
+		A000001C000000000000001A /* WaveVisualizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B000001C000000000000001A /* WaveVisualizer.swift */; };
+		A000001D000000000000001A /* SiteMapPin.swift in Sources */ = {isa = PBXBuildFile; fileRef = B000001D000000000000001A /* SiteMapPin.swift */; };
+		A000001E000000000000001A /* GlassTabBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = B000001E000000000000001A /* GlassTabBar.swift */; };
+		A000001F000000000000001A /* WhyNowCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B000001F000000000000001A /* WhyNowCard.swift */; };
+		A0000023000000000000001A /* MetricBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000023000000000000001A /* MetricBar.swift */; };
 		A0000020000000000000001A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B0000020000000000000001A /* Assets.xcassets */; };
 		A0000021000000000000001A /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B0000021000000000000001A /* Preview Assets.xcassets */; };
 /* End PBXBuildFile section */
@@ -57,6 +67,16 @@
 		B0000014000000000000001A /* TideChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TideChart.swift; sourceTree = "<group>"; };
 		B0000015000000000000001A /* AnimatedWaves.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimatedWaves.swift; sourceTree = "<group>"; };
 		B0000016000000000000001A /* FlowLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowLayout.swift; sourceTree = "<group>"; };
+		B0000017000000000000001A /* Haptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Haptics.swift; sourceTree = "<group>"; };
+		B0000018000000000000001A /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		B0000019000000000000001A /* Shimmer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shimmer.swift; sourceTree = "<group>"; };
+		B000001A000000000000001A /* CountUpText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountUpText.swift; sourceTree = "<group>"; };
+		B000001B000000000000001A /* DiveScoreGauge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiveScoreGauge.swift; sourceTree = "<group>"; };
+		B000001C000000000000001A /* WaveVisualizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaveVisualizer.swift; sourceTree = "<group>"; };
+		B000001D000000000000001A /* SiteMapPin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SiteMapPin.swift; sourceTree = "<group>"; };
+		B000001E000000000000001A /* GlassTabBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassTabBar.swift; sourceTree = "<group>"; };
+		B000001F000000000000001A /* WhyNowCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhyNowCard.swift; sourceTree = "<group>"; };
+		B0000023000000000000001A /* MetricBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetricBar.swift; sourceTree = "<group>"; };
 		B0000020000000000000001A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		B0000021000000000000001A /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		B0000022000000000000001A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -126,6 +146,7 @@
 			isa = PBXGroup;
 			children = (
 				B0000005000000000000001A /* Theme.swift */,
+				B0000017000000000000001A /* Haptics.swift */,
 			);
 			path = Theme;
 			sourceTree = "<group>";
@@ -146,6 +167,7 @@
 			isa = PBXGroup;
 			children = (
 				B000000B000000000000001A /* RootView.swift */,
+				B0000018000000000000001A /* OnboardingView.swift */,
 				B000000C000000000000001A /* ExploreMapView.swift */,
 				B000000D000000000000001A /* SitesListView.swift */,
 				B000000E000000000000001A /* SiteDetailView.swift */,
@@ -165,6 +187,14 @@
 				B0000014000000000000001A /* TideChart.swift */,
 				B0000015000000000000001A /* AnimatedWaves.swift */,
 				B0000016000000000000001A /* FlowLayout.swift */,
+				B0000019000000000000001A /* Shimmer.swift */,
+				B000001A000000000000001A /* CountUpText.swift */,
+				B000001B000000000000001A /* DiveScoreGauge.swift */,
+				B000001C000000000000001A /* WaveVisualizer.swift */,
+				B000001D000000000000001A /* SiteMapPin.swift */,
+				B000001E000000000000001A /* GlassTabBar.swift */,
+				B000001F000000000000001A /* WhyNowCard.swift */,
+				B0000023000000000000001A /* MetricBar.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -269,6 +299,16 @@
 				A0000014000000000000001A /* TideChart.swift in Sources */,
 				A0000015000000000000001A /* AnimatedWaves.swift in Sources */,
 				A0000016000000000000001A /* FlowLayout.swift in Sources */,
+				A0000017000000000000001A /* Haptics.swift in Sources */,
+				A0000018000000000000001A /* OnboardingView.swift in Sources */,
+				A0000019000000000000001A /* Shimmer.swift in Sources */,
+				A000001A000000000000001A /* CountUpText.swift in Sources */,
+				A000001B000000000000001A /* DiveScoreGauge.swift in Sources */,
+				A000001C000000000000001A /* WaveVisualizer.swift in Sources */,
+				A000001D000000000000001A /* SiteMapPin.swift in Sources */,
+				A000001E000000000000001A /* GlassTabBar.swift in Sources */,
+				A000001F000000000000001A /* WhyNowCard.swift in Sources */,
+				A0000023000000000000001A /* MetricBar.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
