@@ -1,0 +1,57 @@
+.tide-chart {
+  overflow: hidden;
+}
+
+.tide-chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tide-chart-title {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.tide-range {
+  display: flex;
+  gap: 12px;
+  font-size: 12px;
+}
+
+.tide-lo {
+  color: var(--fair);
+}
+
+.tide-hi {
+  color: var(--accent);
+}
+
+.tide-now {
+  color: var(--excellent);
+  font-weight: 600;
+}
+
+.tide-chart-svg-wrap {
+  width: 100%;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--bg-input);
+  padding: 8px 0;
+}
+
+.tide-svg {
+  width: 100%;
+  height: 140px;
+  display: block;
+}
+
+.tide-chart-empty {
+  padding: 30px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 13px;
+}

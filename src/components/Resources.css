@@ -1,0 +1,103 @@
+.resources-section { margin-top: 1.75rem; }
+
+.resources-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 14px;
+  margin-top: 1.2rem;
+}
+
+.resource-card {
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.resource-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 200, 255, 0.45);
+  box-shadow: 0 10px 28px rgba(0, 200, 255, 0.12);
+}
+
+.res-blue:hover { border-color: rgba(77, 208, 225, 0.6); box-shadow: 0 10px 28px rgba(77, 208, 225, 0.18); }
+.res-gold:hover { border-color: rgba(251, 191, 36, 0.6); box-shadow: 0 10px 28px rgba(251, 191, 36, 0.15); }
+
+.res-icon {
+  font-size: 1.6rem;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(0, 200, 255, 0.12), rgba(0, 120, 255, 0.04));
+  border: 1px solid rgba(0, 200, 255, 0.2);
+}
+.res-gold .res-icon {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.14), rgba(245, 158, 11, 0.04));
+  border-color: rgba(251, 191, 36, 0.28);
+}
+
+.res-body { min-width: 0; }
+
+.res-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.res-name {
+  font-weight: 700;
+  font-size: 0.98rem;
+}
+
+.res-tag {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(77, 208, 225, 0.15);
+  color: var(--accent-cyan);
+  border: 1px solid rgba(77, 208, 225, 0.3);
+}
+.res-gold .res-tag {
+  background: rgba(251, 191, 36, 0.15);
+  color: #fbbf24;
+  border-color: rgba(251, 191, 36, 0.35);
+}
+
+.res-desc {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+
+.res-host {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.res-arrow {
+  color: var(--text-muted);
+  font-size: 1.3rem;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.resource-card:hover .res-arrow {
+  transform: translate(3px, -3px);
+  color: var(--accent-cyan);
+}

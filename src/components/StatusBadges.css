@@ -1,0 +1,33 @@
+.status-badges {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.badge-moon {
+  background: rgba(200, 169, 110, 0.12);
+  color: var(--gold);
+}
+
+.badge-pressure {
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+
+.badge-site {
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+
+.badge-fresh {
+  background: var(--excellent-bg);
+  color: var(--excellent);
+}
+
+.badge-stale {
+  background: var(--bg-card);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}

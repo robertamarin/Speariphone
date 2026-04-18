@@ -1,0 +1,257 @@
+/* ============== Premium Dive Conditions Theme ============== */
+
+:root {
+  /* Background palette */
+  --bg-deep: #040912;
+  --bg-primary: #060e1d;
+  --bg-secondary: #0a1628;
+  --bg-card: #0c1a2e;
+  --bg-card-solid: #0c1a2e;
+  --bg-card-hover: #101f38;
+  --bg-elevated: rgba(255, 255, 255, 0.03);
+  --bg-input: #060e1d;
+
+  /* Borders */
+  --border: rgba(255, 255, 255, 0.07);
+  --border-light: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.2);
+
+  /* Text */
+  --text-primary: #edf2ff;
+  --text-secondary: #7b95b8;
+  --text-muted: #3e5575;
+
+  /* Brand */
+  --accent: #2c8cff;
+  --accent-cyan: #22d3ee;
+  --accent-aqua: #14b8a6;
+  --accent-hover: #38e0f7;
+  --accent-glow: rgba(34, 211, 238, 0.2);
+  --accent-cyan-glow: rgba(34, 211, 238, 0.2);
+
+  /* Status colors */
+  --excellent: #34d399;
+  --good: #38bdf8;
+  --fair: #fbbf24;
+  --poor: #f87171;
+  --excellent-bg: rgba(52, 211, 153, 0.1);
+  --good-bg: rgba(56, 189, 248, 0.1);
+  --fair-bg: rgba(251, 191, 36, 0.1);
+  --poor-bg: rgba(248, 113, 113, 0.1);
+  --excellent-glow: rgba(52, 211, 153, 0.35);
+  --good-glow: rgba(56, 189, 248, 0.35);
+  --fair-glow: rgba(251, 191, 36, 0.35);
+  --poor-glow: rgba(248, 113, 113, 0.35);
+
+  /* Gold accent */
+  --gold: #d4a855;
+
+  /* Geometry */
+  --radius: 14px;
+  --radius-sm: 8px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.35);
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.55);
+  --shadow-glow: 0 0 32px var(--accent-glow);
+
+  /* Motion */
+  --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg-deep);
+  /* Single, subtle gradient — no competing color blobs */
+  background-image:
+    radial-gradient(ellipse 100% 45% at 50% 0%, rgba(20, 55, 140, 0.14), transparent 70%);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  line-height: 1.55;
+  font-size: 16px;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -0.01em;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--accent-cyan);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+a:hover { color: var(--accent-aqua); }
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.18); }
+
+/* =============== Layout primitives =============== */
+
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Solid card — the default. Clean border, no heavy blur. */
+.glass-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  position: relative;
+}
+
+/* Subtle top edge highlight */
+.glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.09), transparent);
+  pointer-events: none;
+}
+
+.card {
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.section-title .title-icon {
+  font-size: 1.1rem;
+}
+
+.section-subtitle {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* =============== Badges =============== */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.badge-excellent { background: var(--excellent-bg); color: var(--excellent); border: 1px solid rgba(52, 211, 153, 0.3); }
+.badge-good      { background: var(--good-bg);      color: var(--good);      border: 1px solid rgba(56, 189, 248, 0.3); }
+.badge-fair      { background: var(--fair-bg);      color: var(--fair);      border: 1px solid rgba(251, 191, 36, 0.3); }
+.badge-poor      { background: var(--poor-bg);      color: var(--poor);      border: 1px solid rgba(248, 113, 113, 0.3); }
+
+/* =============== Animations =============== */
+
+.loading-pulse { animation: pulse 1.6s ease-in-out infinite; }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDelay {
+  0%, 30% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in { animation: fadeIn 0.4s ease forwards; }
+.fade-in-delay { animation: fadeInDelay 0.65s ease forwards; }
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 20px var(--accent-glow); }
+  50% { box-shadow: 0 0 40px var(--accent-glow); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -800px 0; }
+  100% { background-position: 800px 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg,
+    rgba(255,255,255,0.03) 0%,
+    rgba(255,255,255,0.08) 50%,
+    rgba(255,255,255,0.03) 100%);
+  background-size: 800px 100%;
+  animation: shimmer 1.8s infinite linear;
+  border-radius: 6px;
+}
+
+/* =============== Responsive =============== */
+
+@media (max-width: 768px) {
+  .container { padding: 0 20px; }
+  .glass-card, .card { padding: 16px 18px; }
+}
+
+@media (max-width: 480px) {
+  .container { padding: 0 16px; }
+}

@@ -1,0 +1,278 @@
+.cameras-section {
+  margin-top: 1.75rem;
+}
+
+.cam-count {
+  background: linear-gradient(135deg, rgba(0, 200, 255, 0.15), rgba(0, 120, 255, 0.1));
+  color: var(--accent-cyan);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1px solid rgba(0, 200, 255, 0.25);
+}
+
+.cameras-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+  margin-top: 1.25rem;
+}
+
+.cam-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 96px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 14px;
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  overflow: hidden;
+}
+
+.cam-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 20% 20%, rgba(0, 200, 255, 0.08), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.cam-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(0, 200, 255, 0.45);
+  box-shadow: 0 12px 32px rgba(0, 200, 255, 0.15);
+}
+
+.cam-card:hover::before { opacity: 1; }
+
+.cam-thumb {
+  position: relative;
+  width: 96px;
+  height: 64px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #0a2540 0%, #1e3a5f 50%, #0a2540 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.cam-thumb::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.02) 0,
+      rgba(255, 255, 255, 0.02) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  pointer-events: none;
+}
+
+.cam-icon {
+  font-size: 1.6rem;
+  opacity: 0.5;
+}
+
+.cam-pulse {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(244, 67, 54, 0.95);
+  color: white;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  z-index: 1;
+}
+
+.pulse-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: white;
+  animation: pulse-live 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse-live {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+.cam-meta {
+  min-width: 0;
+}
+
+.cam-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cam-host {
+  margin-top: 2px;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+.cam-arrow {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.cam-card:hover .cam-arrow {
+  transform: translate(3px, -3px);
+  color: var(--accent-cyan);
+}
+
+.cam-expand-btn {
+  background: rgba(0, 200, 255, 0.08);
+  border: 1px solid rgba(0, 200, 255, 0.25);
+  color: var(--accent-cyan);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+.cam-expand-btn:hover { background: rgba(0, 200, 255, 0.15); border-color: rgba(0, 200, 255, 0.5); }
+.cam-expand-btn .chev { transition: transform 0.3s ease; display: inline-block; }
+.cam-expand-btn .chev-up { transform: rotate(180deg); }
+
+.cameras-featured {
+  margin-top: 1.1rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.cam-hero {
+  grid-template-columns: 140px 1fr auto;
+  padding: 18px;
+  border: 1px solid rgba(77, 208, 225, 0.28);
+  background: linear-gradient(140deg, rgba(77, 208, 225, 0.08), rgba(44, 140, 255, 0.04));
+}
+.cam-hero .cam-thumb {
+  width: 140px;
+  height: 86px;
+}
+.cam-hero .cam-name { font-size: 1.05rem; }
+.cam-desc {
+  margin-top: 6px;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.35;
+  font-family: inherit;
+}
+.cam-scripps .cam-thumb {
+  background: linear-gradient(135deg, #02252f 0%, #00b3a4 45%, #004f4a 100%);
+}
+
+@media (max-width: 720px) {
+  .cameras-featured { grid-template-columns: 1fr; }
+  .cam-hero { grid-template-columns: 96px 1fr auto; padding: 14px; }
+  .cam-hero .cam-thumb { width: 96px; height: 64px; }
+}
+
+.cam-surfline .cam-thumb { background: linear-gradient(135deg, #003a5c 0%, #00abe1 50%, #003a5c 100%); }
+.cam-hdontap .cam-thumb  { background: linear-gradient(135deg, #002a22 0%, #00c6a2 50%, #002a22 100%); }
+.cam-explore .cam-thumb  { background: linear-gradient(135deg, #1a3310 0%, #5fa84d 50%, #1a3310 100%); }
+.cam-aquarium .cam-thumb { background: linear-gradient(135deg, #14213d 0%, #3a86ff 50%, #14213d 100%); }
+
+.cam-region-badge {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.55);
+  color: rgba(255, 255, 255, 0.85);
+  z-index: 1;
+  backdrop-filter: blur(4px);
+}
+
+.cam-region-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 1rem;
+  padding-bottom: 2px;
+}
+
+.region-tab {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-secondary);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.region-tab:hover {
+  border-color: rgba(0, 200, 255, 0.35);
+  color: var(--text-primary);
+}
+
+.region-tab.active {
+  background: linear-gradient(135deg, rgba(0, 200, 255, 0.22), rgba(0, 120, 255, 0.12));
+  border-color: rgba(0, 200, 255, 0.55);
+  color: var(--accent-cyan);
+}
+
+.cameras-empty {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: var(--text-secondary);
+}
+
+.empty-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  opacity: 0.5;
+}
+
+.empty-link {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--accent-cyan);
+  font-weight: 500;
+}
+
+@media (max-width: 600px) {
+  .cameras-grid { grid-template-columns: 1fr; }
+}
