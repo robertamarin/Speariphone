@@ -14,12 +14,13 @@ struct RootView: View {
     @State private var selection: Tab = .explore
 
     enum Tab: Hashable, CaseIterable {
-        case explore, sites, forecast, saved
+        case explore, sites, forecast, cameras, saved
         var title: String {
             switch self {
             case .explore:  return "Explore"
             case .sites:    return "Sites"
             case .forecast: return "Forecast"
+            case .cameras:  return "Cameras"
             case .saved:    return "Saved"
             }
         }
@@ -28,6 +29,7 @@ struct RootView: View {
             case .explore:  return "map.fill"
             case .sites:    return "list.star"
             case .forecast: return "chart.line.uptrend.xyaxis"
+            case .cameras:  return "video.fill"
             case .saved:    return "heart.fill"
             }
         }
@@ -63,6 +65,8 @@ struct RootView: View {
                     NavigationStack { SitesListView() }
                 case .forecast:
                     NavigationStack { ForecastOverviewView() }
+                case .cameras:
+                    NavigationStack { CamerasView() }
                 case .saved:
                     NavigationStack { FavoritesView() }
                 }

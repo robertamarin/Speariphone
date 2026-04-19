@@ -39,6 +39,14 @@
 		A000001E000000000000001A /* GlassTabBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = B000001E000000000000001A /* GlassTabBar.swift */; };
 		A000001F000000000000001A /* WhyNowCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B000001F000000000000001A /* WhyNowCard.swift */; };
 		A0000023000000000000001A /* MetricBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000023000000000000001A /* MetricBar.swift */; };
+		A0000024000000000000001A /* Cameras.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000024000000000000001A /* Cameras.swift */; };
+		A0000025000000000000001A /* SurgeModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000025000000000000001A /* SurgeModel.swift */; };
+		A0000026000000000000001A /* VisibilityModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000026000000000000001A /* VisibilityModel.swift */; };
+		A0000027000000000000001A /* NDBCBuoyService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000027000000000000001A /* NDBCBuoyService.swift */; };
+		A0000028000000000000001A /* SCCOOSPierService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000028000000000000001A /* SCCOOSPierService.swift */; };
+		A0000029000000000000001A /* ERDDAPService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000029000000000000001A /* ERDDAPService.swift */; };
+		A000002A000000000000001A /* NWSForecastService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B000002A000000000000001A /* NWSForecastService.swift */; };
+		A000002B000000000000001A /* CamerasView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B000002B000000000000001A /* CamerasView.swift */; };
 		A0000020000000000000001A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B0000020000000000000001A /* Assets.xcassets */; };
 		A0000021000000000000001A /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B0000021000000000000001A /* Preview Assets.xcassets */; };
 /* End PBXBuildFile section */
@@ -77,6 +85,14 @@
 		B000001E000000000000001A /* GlassTabBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassTabBar.swift; sourceTree = "<group>"; };
 		B000001F000000000000001A /* WhyNowCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhyNowCard.swift; sourceTree = "<group>"; };
 		B0000023000000000000001A /* MetricBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetricBar.swift; sourceTree = "<group>"; };
+		B0000024000000000000001A /* Cameras.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Cameras.swift; sourceTree = "<group>"; };
+		B0000025000000000000001A /* SurgeModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SurgeModel.swift; sourceTree = "<group>"; };
+		B0000026000000000000001A /* VisibilityModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisibilityModel.swift; sourceTree = "<group>"; };
+		B0000027000000000000001A /* NDBCBuoyService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NDBCBuoyService.swift; sourceTree = "<group>"; };
+		B0000028000000000000001A /* SCCOOSPierService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SCCOOSPierService.swift; sourceTree = "<group>"; };
+		B0000029000000000000001A /* ERDDAPService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ERDDAPService.swift; sourceTree = "<group>"; };
+		B000002A000000000000001A /* NWSForecastService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NWSForecastService.swift; sourceTree = "<group>"; };
+		B000002B000000000000001A /* CamerasView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CamerasView.swift; sourceTree = "<group>"; };
 		B0000020000000000000001A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		B0000021000000000000001A /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		B0000022000000000000001A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -138,6 +154,7 @@
 			isa = PBXGroup;
 			children = (
 				B0000004000000000000001A /* DiveSites.swift */,
+				B0000024000000000000001A /* Cameras.swift */,
 			);
 			path = Data;
 			sourceTree = "<group>";
@@ -159,6 +176,12 @@
 				B0000008000000000000001A /* OpenMeteoMarineService.swift */,
 				B0000009000000000000001A /* NOAATideService.swift */,
 				B000000A000000000000001A /* FishProbabilityEngine.swift */,
+				B0000025000000000000001A /* SurgeModel.swift */,
+				B0000026000000000000001A /* VisibilityModel.swift */,
+				B0000027000000000000001A /* NDBCBuoyService.swift */,
+				B0000028000000000000001A /* SCCOOSPierService.swift */,
+				B0000029000000000000001A /* ERDDAPService.swift */,
+				B000002A000000000000001A /* NWSForecastService.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -173,6 +196,7 @@
 				B000000E000000000000001A /* SiteDetailView.swift */,
 				B000000F000000000000001A /* ForecastOverviewView.swift */,
 				B0000010000000000000001A /* FavoritesView.swift */,
+				B000002B000000000000001A /* CamerasView.swift */,
 				D0000007000000000000001A /* Components */,
 			);
 			path = Views;
@@ -309,6 +333,14 @@
 				A000001E000000000000001A /* GlassTabBar.swift in Sources */,
 				A000001F000000000000001A /* WhyNowCard.swift in Sources */,
 				A0000023000000000000001A /* MetricBar.swift in Sources */,
+				A0000024000000000000001A /* Cameras.swift in Sources */,
+				A0000025000000000000001A /* SurgeModel.swift in Sources */,
+				A0000026000000000000001A /* VisibilityModel.swift in Sources */,
+				A0000027000000000000001A /* NDBCBuoyService.swift in Sources */,
+				A0000028000000000000001A /* SCCOOSPierService.swift in Sources */,
+				A0000029000000000000001A /* ERDDAPService.swift in Sources */,
+				A000002A000000000000001A /* NWSForecastService.swift in Sources */,
+				A000002B000000000000001A /* CamerasView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

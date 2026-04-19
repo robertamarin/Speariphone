@@ -2,35 +2,94 @@
 //  Conditions.swift
 //  Speariphone
 //
+//  SiteConditions is the live snapshot rendered by every view. It is
+//  populated by ConditionsStore from real sources (NDBC, NOAA CO-OPS,
+//  SCCOOS, ERDDAP, NWS, Open-Meteo) with explicit provenance on every
+//  field so the UI can show the diver WHERE each number came from.
+//
 
 import Foundation
 
-/// Snapshot of ocean + weather conditions for a dive site.
+// MARK: - Source provenance
+
+enum DataSource: String, Codable, Hashable {
+    case ndbcBuoy = "NDBC Buoy"
+    case sccoosPier = "SCCOOS Pier"
+    case scrippsAnchor = "Scripps Anchor"
+    case cdip = "CDIP"
+    case noaaCoops = "NOAA CO-OPS"
+    case nwsGrid = "NWS Forecast"
+    case erddapOISST = "NOAA OISST"
+    case erddapVIIRS = "NOAA VIIRS Chl"
+    case erddapUpwelling = "PFEL Upwelling"
+    case openMeteo = "Open-Meteo"
+    case inferred = "Modeled"
+    case unavailable = "—"
+}
+
+enum DataConfidence: String, Codable, Hashable {
+    case high, medium, low, unknown
+}
+
+/// Carries a value + where it came from + how fresh it is. Using this
+/// wrapper keeps every field honest in the UI.
+struct Sourced<T: Codable & Hashable>: Codable, Hashable {
+    let value: T
+    let source: DataSource
+    let confidence: DataConfidence
+    let observedAt: Date?
+
+    init(_ value: T, source: DataSource, confidence: DataConfidence = .medium, observedAt: Date? = nil) {
+        self.value = value
+        self.source = source
+        self.confidence = confidence
+        self.observedAt = observedAt
+    }
+}
+
+// MARK: - Live site conditions snapshot
+
 struct SiteConditions: Codable, Hashable {
     let siteID: String
     let updated: Date
 
     // Ocean
-    let waterTempF: Double          // surface water temperature
-    let swellHeightFt: Double       // primary swell height
-    let swellPeriodSec: Double      // primary swell period
-    let swellDirectionDeg: Double   // compass direction (from)
+    let waterTempF: Double
+    let waterTempSource: DataSource
+    let swellHeightFt: Double
+    let swellPeriodSec: Double
+    let swellDirectionDeg: Double
+    let swellSource: DataSource
     let windWaveHeightFt: Double
-    let waveHeightFt: Double        // combined significant wave height
+    let waveHeightFt: Double
 
     // Atmosphere
     let airTempF: Double
     let windSpeedMph: Double
     let windDirectionDeg: Double
-    let windGustMph: Double
-    let cloudCoverPct: Int
+    let windSource: DataSource
+    /// Optional: NWS/NDBC gust. We do NOT fabricate this any more.
+    let windGustMph: Double?
+    /// Optional: only populated when NWS or Open-Meteo returns a real value.
+    let cloudCoverPct: Int?
     let precipitationInHr: Double
-    let uvIndex: Double
+    /// Optional UV (Open-Meteo forecast stream). Nil if not available.
+    let uvIndex: Double?
+
+    // Oceanography (deep layer)
+    let chlorophyllUgL: Double?
+    let chlorophyllSource: DataSource
+    let pierChlorophyllUgL: Double?
+    let pierChlorophyllAgeHours: Double?
+    let upwellingIndex: Double?
 
     // Derived
-    let visibilityFt: Int           // computed from swell + rain + site baseline
+    let visibilityFt: Int
+    let visibilitySource: DataSource
+    let visibilityConfidence: DataConfidence
+    let visibilityDetail: String
     let fishProbability: Double     // 0.0 - 1.0
-    let divingScore: Double         // 0.0 - 1.0 overall dive quality
+    let divingScore: Double         // 0.0 - 1.0 overall opportunity
 
     var fishProbabilityPct: Int { Int((fishProbability * 100).rounded()) }
     var divingScorePct: Int { Int((divingScore * 100).rounded()) }
@@ -43,6 +102,18 @@ struct SiteConditions: Codable, Hashable {
         case 0.20..<0.40: return .poor
         default: return .blownOut
         }
+    }
+
+    /// Human-readable summary of which sources fed this snapshot.
+    var sourceSummary: String {
+        var parts: [String] = []
+        if swellSource != .unavailable { parts.append(swellSource.rawValue) }
+        if waterTempSource != swellSource, waterTempSource != .unavailable {
+            parts.append(waterTempSource.rawValue)
+        }
+        if visibilitySource == .scrippsAnchor { parts.append("Scripps Pier") }
+        if chlorophyllSource == .sccoosPier { parts.append("SCCOOS pier") }
+        return parts.isEmpty ? "Modeled" : parts.joined(separator: " + ")
     }
 }
 
@@ -74,7 +145,9 @@ enum DiveQuality: String, Codable {
     }
 }
 
-/// A single hour of a multi-day forecast.
+/// A single hour of a multi-day forecast (still derived from Open-Meteo
+/// because free hourly oceanographic forecasts are scarce outside of it).
+/// The current-hour snapshot is overwritten by real live sources.
 struct ForecastHour: Codable, Hashable, Identifiable {
     var id: Date { time }
     let time: Date

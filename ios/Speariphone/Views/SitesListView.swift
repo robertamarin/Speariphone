@@ -342,7 +342,7 @@ struct SiteRowCard: View {
         }
     }
 
-    private func icon(for type: DiveSite.EntryType) -> String {
+    private func icon(for type: DiveEntryType) -> String {
         switch type {
         case .beach: return "beach.umbrella"
         case .boat:  return "ferry.fill"

@@ -47,11 +47,13 @@ struct SiteDetailView: View {
                     parallaxHero
                     gaugeSection
                     conditionsGrid
+                    sourcesSection
                     WhyNowCard(site: site,
                                conditions: current,
                                forecastHour: forecast.first)
                     forecastSection
                     tideSectionView
+                    camerasSection
                     mapSection
                     speciesSection
                     hazardsSection
@@ -497,6 +499,142 @@ struct SiteDetailView: View {
             Text(value)
                 .font(Theme.Type.body(14))
                 .foregroundStyle(Theme.Palette.textPrimary)
+        }
+    }
+
+    // MARK: - Data sources
+
+    private var sourcesSection: some View {
+        VStack(alignment: .leading, spacing: Theme.Space.md) {
+            sectionHeader("DATA SOURCES", icon: "antenna.radiowaves.left.and.right")
+            VStack(alignment: .leading, spacing: 10) {
+                if let c = current {
+                    sourceRow(label: "Visibility",
+                              source: c.visibilitySource,
+                              confidence: c.visibilityConfidence,
+                              detail: c.visibilityDetail)
+                    sourceRow(label: "Swell", source: c.swellSource)
+                    sourceRow(label: "Wind",  source: c.windSource)
+                    sourceRow(label: "Water Temp", source: c.waterTempSource)
+                    sourceRow(label: "Chlorophyll", source: c.chlorophyllSource,
+                              detail: pierAgeLine(c))
+                    if let upw = c.upwellingIndex {
+                        sourceRow(label: "Upwelling",
+                                  source: .erddapUpwelling,
+                                  detail: String(format: "index %.0f", upw))
+                    }
+                } else {
+                    Text("Loading real-time sources…")
+                        .font(Theme.Type.body(13))
+                        .foregroundStyle(Theme.Palette.textSecondary)
+                }
+            }
+            .padding(Theme.Space.lg)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .glassCard(radius: Theme.Radius.lg)
+        }
+    }
+
+    private func pierAgeLine(_ c: SiteConditions) -> String? {
+        guard let chl = c.pierChlorophyllUgL else { return nil }
+        let chlStr = String(format: "%.1f", chl)
+        if let age = c.pierChlorophyllAgeHours {
+            let ageLabel = age < 72
+                ? "\(Int(age.rounded()))h ago"
+                : "\(Int((age / 24).rounded()))d ago"
+            return "pier chl \(chlStr) mg/m³ · \(ageLabel)"
+        }
+        return "pier chl \(chlStr) mg/m³"
+    }
+
+    private func sourceRow(label: String,
+                           source: DataSource,
+                           confidence: DataConfidence? = nil,
+                           detail: String? = nil) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            HStack(spacing: 8) {
+                Text(label.uppercased())
+                    .font(Theme.Type.label(10)).tracking(1.8)
+                    .foregroundStyle(Theme.Palette.textTertiary)
+                    .frame(width: 96, alignment: .leading)
+                Text(source.rawValue)
+                    .font(Theme.Type.label(11)).tracking(0.8)
+                    .padding(.horizontal, 8).padding(.vertical, 3)
+                    .background(Capsule().fill(confidenceColor(confidence ?? .medium).opacity(0.18)))
+                    .overlay(Capsule().stroke(confidenceColor(confidence ?? .medium).opacity(0.6),
+                                              lineWidth: 1))
+                    .foregroundStyle(confidenceColor(confidence ?? .medium))
+                if let conf = confidence {
+                    Text(conf.rawValue.uppercased())
+                        .font(Theme.Type.label(9)).tracking(1.5)
+                        .foregroundStyle(Theme.Palette.textTertiary)
+                }
+                Spacer(minLength: 0)
+            }
+            if let d = detail, !d.isEmpty {
+                Text(d)
+                    .font(Theme.Type.body(12))
+                    .foregroundStyle(Theme.Palette.textSecondary)
+                    .padding(.leading, 104)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+
+    private func confidenceColor(_ c: DataConfidence) -> Color {
+        switch c {
+        case .high:    return Theme.Palette.brandTeal
+        case .medium:  return Theme.Palette.brandGlow
+        case .low:     return Theme.Palette.sunset
+        case .unknown: return Theme.Palette.textTertiary
+        }
+    }
+
+    // MARK: - Cameras
+
+    private var camerasSection: some View {
+        Group {
+            if !site.cameras.isEmpty {
+                VStack(alignment: .leading, spacing: Theme.Space.md) {
+                    sectionHeader("LIVE CAMERAS", icon: "video.fill")
+                    VStack(spacing: 8) {
+                        ForEach(site.cameras) { cam in
+                            Button {
+                                if let url = URL(string: cam.url) {
+                                    Haptics.tap()
+                                    UIApplication.shared.open(url)
+                                }
+                            } label: {
+                                HStack(spacing: 10) {
+                                    Image(systemName: "video.fill")
+                                        .foregroundStyle(Theme.Palette.brandTeal)
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text(cam.name)
+                                            .font(Theme.Type.body(14))
+                                            .foregroundStyle(Theme.Palette.textPrimary)
+                                        if let p = cam.provider {
+                                            Text(p)
+                                                .font(Theme.Type.label(10)).tracking(1.2)
+                                                .foregroundStyle(Theme.Palette.textTertiary)
+                                        }
+                                    }
+                                    Spacer()
+                                    Image(systemName: "arrow.up.right.square")
+                                        .foregroundStyle(Theme.Palette.textSecondary)
+                                }
+                                .padding(Theme.Space.md)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .background(Theme.Palette.glassFillRaised,
+                                            in: RoundedRectangle(cornerRadius: Theme.Radius.md,
+                                                                 style: .continuous))
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                    .padding(Theme.Space.lg)
+                    .glassCard(radius: Theme.Radius.lg)
+                }
+            }
         }
     }
 

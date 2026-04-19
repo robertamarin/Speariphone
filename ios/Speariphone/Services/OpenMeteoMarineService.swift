@@ -180,15 +180,39 @@ actor OpenMeteoMarineService {
 }
 
 enum HTTP {
+    /// JSON decode with default Accept header.
     static func getJSON<T: Decodable>(url: URL) async throws -> T {
+        try await getJSON(url: url, extraHeaders: [:])
+    }
+
+    /// JSON decode with caller-supplied headers (User-Agent, Accept, etc).
+    static func getJSON<T: Decodable>(url: URL, extraHeaders: [String: String]) async throws -> T {
         var req = URLRequest(url: url)
         req.timeoutInterval = 20
-        req.setValue("application/json", forHTTPHeaderField: "Accept")
+        if extraHeaders["Accept"] == nil {
+            req.setValue("application/json", forHTTPHeaderField: "Accept")
+        }
+        for (k, v) in extraHeaders {
+            req.setValue(v, forHTTPHeaderField: k)
+        }
         let (data, resp) = try await URLSession.shared.data(for: req)
         guard let http = resp as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
             throw NSError(domain: "HTTP", code: -1,
                           userInfo: [NSLocalizedDescriptionKey: "Bad server response."])
         }
         return try JSONDecoder().decode(T.self, from: data)
+    }
+
+    /// Plain-text GET (used for NDBC realtime2 text, ERDDAP CSV, SCCOOS CSV).
+    static func getText(url: URL) async throws -> String {
+        var req = URLRequest(url: url)
+        req.timeoutInterval = 20
+        req.setValue("text/plain, text/csv, */*", forHTTPHeaderField: "Accept")
+        let (data, resp) = try await URLSession.shared.data(for: req)
+        guard let http = resp as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
+            throw NSError(domain: "HTTP", code: -1,
+                          userInfo: [NSLocalizedDescriptionKey: "Bad server response."])
+        }
+        return String(data: data, encoding: .utf8) ?? ""
     }
 }
